@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .user-dashboard {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .welcome-message {
+            color: #fff;
+            font-size: 1.5rem;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .dashboard-card {
+            background: rgba(30, 30, 40, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(106, 17, 203, 0.3);
+        }
+        
+        .card-title {
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .session-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .session-info {
+            flex: 1;
+        }
+        
+        .session-psychic {
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .session-time {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .session-status {
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .status-accepted {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .status-declined {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+        
+        .btn-chat {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .support-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            border-radius: 5px;
+            padding: 12px;
+            color: white;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Check if user is logged in -->
+    <div id="authCheck"></div>
+    
+    <nav class="top-nav">
+        <div class="nav-center">
+            <a href="index.html">MENU</a>
+            <span>•</span>
+            <a href="connect.html">CONNECT</a>
+            <span>•</span>
+            <a href="#support" onclick="showSupport()">SUPPORT</a>
+        </div>
+    </nav>
+    
+    <div class="user-dashboard">
+        <div class="user-header">
+            <div>
+                <h1 class="welcome-message" id="welcomeMessage">Welcome back!</h1>
+                <p style="color: #888; font-size: 14px;">Your psychic reading dashboard</p>
+            </div>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="editProfile()">
+                    <i class="fas fa-user-edit"></i> Profile
+                </button>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Active Sessions Card -->
+        <div class="dashboard-card">
+            <h2 class="card-title"><i class="fas fa-comments"></i> Active & Pending Sessions</h2>
+            <div id="sessionsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Session History Card -->
+        <div class="dashboard-card">
+            <h2 class="card-title"><i class="fas fa-history"></i> Session History</h2>
+            <div id="historyList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Support Card -->
+        <div class="dashboard-card">
+            <h2 class="card-title"><i class="fas fa-headset"></i> Support Request</h2>
+            <div class="support-form">
+                <textarea id="supportMessage" placeholder="Describe your issue or question..."></textarea>
+                <button class="btn btn-primary" onclick="submitSupport()">
+                    <i class="fas fa-paper-plane"></i> Send Support Request
+                </button>
+            </div>
+        </div>
+        
+        <!-- Account Settings Card -->
+        <div class="dashboard-card">
+            <h2 class="card-title"><i class="fas fa-cog"></i> Account Settings</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3 style="color: #aaa; font-size: 14px; margin-bottom: 10px;">Username & PIN</h3>
+                    <button class="btn btn-secondary" onclick="changeCredentials()">
+                        Change Username/PIN
+                    </button>
+                </div>
+                <div>
+                    <h3 style="color: #aaa; font-size: 14px; margin-bottom: 10px;">Payment Method</h3>
+                    <button class="btn btn-secondary" onclick="updatePayment()">
+                        Update Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="connect.html" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Request New Reading
+            </a>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <a href="psychic-login.html" class="psychic-link">PSYCHIC LOGIN</a>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+    window.onload = function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            alert('Please sign in first');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // Display welcome message
+        document.getElementById('welcomeMessage').textContent = `Welcome, ${currentUser.username}!`;
+        
+        loadUserData();
+    };
+    
+    function loadUserData() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        const userRequests = requests.filter(r => r.user === currentUser.username);
+        
+        const sessionsList = document.getElementById('sessionsList');
+        const historyList = document.getElementById('historyList');
+        
+        // Active/Pending Sessions
+        sessionsList.innerHTML = '';
+        const activeRequests = userRequests.filter(r => r.status !== 'declined');
+        
+        if (activeRequests.length === 0) {
+            sessionsList.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-comments"></i>
+                    <p>No active sessions. Request a reading to get started!</p>
+                </div>
+            `;
+        } else {
+            activeRequests.forEach(request => {
+                const sessionDiv = document.createElement('div');
+                sessionDiv.className = 'session-item';
+                
+                const statusClass = `status-${request.status}`;
+                const statusText = request.status.charAt(0).toUpperCase() + request.status.slice(1);
+                
+                let actionButton = '';
+                if (request.status === 'accepted' && request.userLink) {
+                    actionButton = `<button class="btn-chat" onclick="joinChat('${request.userLink}')">Join Chat</button>`;
+                }
+                
+                sessionDiv.innerHTML = `
+                    <div class="session-info">
+                        <div class="session-psychic">${request.psychic}</div>
+                        <div class="session-time">Requested: ${new Date(request.timestamp).toLocaleString()}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="session-status ${statusClass}">${statusText}</span>
+                        ${actionButton}
+                    </div>
+                `;
+                
+                sessionsList.appendChild(sessionDiv);
+            });
+        }
+        
+        // Session History (completed sessions would go here)
+        historyList.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-history"></i>
+                <p>No session history yet. Complete your first reading!</p>
+            </div>
+        `;
+    }
+    
+    function logout() {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+    }
+    
+    function editProfile() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const newUsername = prompt('Enter new username:', currentUser.username);
+        
+        if (newUsername && newUsername !== currentUser.username) {
+            currentUser.username = newUsername;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('welcomeMessage').textContent = `Welcome, ${newUsername}!`;
+            alert('Username updated!');
+        }
+    }
+    
+    function changeCredentials() {
+        const newPin = prompt('Enter new 4-digit PIN:');
+        if (newPin && newPin.length === 4) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            currentUser.pin = newPin;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            alert('PIN updated successfully!');
+        } else {
+            alert('PIN must be 4 digits');
+        }
+    }
+    
+    function updatePayment() {
+        alert('Payment method update coming soon!');
+    }
+    
+    function submitSupport() {
+        const message = document.getElementById('supportMessage').value;
+        if (!message.trim()) {
+            alert('Please enter a support message');
+            return;
+        }
+        
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        // Save support request
+        let supportRequests = JSON.parse(localStorage.getItem('support_requests') || '[]');
+        supportRequests.push({
+            user: currentUser.username,
+            message: message,
+            timestamp: new Date().toISOString(),
+            status: 'open'
+        });
+        localStorage.setItem('support_requests', JSON.stringify(supportRequests));
+        
+        // Send email notification
+        sendEmail(
+            'managementpsychicsays@gmail.com',
+            'New Support Request',
+            `From: ${currentUser.username}\n\n${message}`
+        );
+        
+        document.getElementById('supportMessage').value = '';
+        alert('Support request sent! We\'ll respond within 24 hours.');
+    }
+    
+    function joinChat(link) {
+        window.open(link, '_blank');
+    }
+    
+    function showSupport() {
+        document.getElementById('supportMessage').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('supportMessage').focus();
+    }
+    </script>
+</body>
+</html>

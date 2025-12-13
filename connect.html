@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect with Psychics - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .psychics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .psychic-card {
+            background: rgba(30, 30, 40, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .psychic-card:hover {
+            transform: translateY(-5px);
+            border-color: #6a11cb;
+        }
+        
+        .psychic-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+        
+        .psychic-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .psychic-specialty {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+        
+        .psychic-rating {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        
+        .reading-btn {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .reading-btn:hover {
+            background: linear-gradient(45deg, #2575fc, #6a11cb);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <nav class="top-nav">
+        <div class="nav-center">
+            <a href="index.html">MENU</a>
+            <span>•</span>
+            <a href="connect.html" style="color: #fff;">CONNECT</a>
+            <span>•</span>
+            <a href="#support" onclick="alert('Support coming soon')">SUPPORT</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="logo-section">
+            <h2 class="main-title" style="font-size: 2rem;">CONNECT WITH PSYCHICS</h2>
+            <div class="star-icon">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+        
+        <div class="info-text">
+            <p>Select a psychic for your reading. All psychics are certified and available for real-time sessions.</p>
+        </div>
+        
+        <div class="psychics-grid">
+            <!-- Psychic 1 -->
+            <div class="psychic-card">
+                <div class="psychic-avatar">
+                    <i class="fas fa-crystal-ball"></i>
+                </div>
+                <h3 class="psychic-name">Serena Moon</h3>
+                <div class="psychic-specialty">Clairvoyant & Tarot Specialist</div>
+                <div class="psychic-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span style="color: #888; margin-left: 5px;">(247 reviews)</span>
+                </div>
+                <button class="reading-btn" onclick="requestReading('Serena Moon')">
+                    GET A READING
+                </button>
+            </div>
+            
+            <!-- Psychic 2 -->
+            <div class="psychic-card">
+                <div class="psychic-avatar">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="psychic-name">Orion Sky</h3>
+                <div class="psychic-specialty">Past Life Regression & Mediumship</div>
+                <div class="psychic-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span style="color: #888; margin-left: 5px;">(189 reviews)</span>
+                </div>
+                <button class="reading-btn" onclick="requestReading('Orion Sky')">
+                    GET A READING
+                </button>
+            </div>
+            
+            <!-- Psychic 3 -->
+            <div class="psychic-card">
+                <div class="psychic-avatar">
+                    <i class="fas fa-hand-sparkles"></i>
+                </div>
+                <h3 class="psychic-name">Luna Starlight</h3>
+                <div class="psychic-specialty">Energy Healing & Aura Reading</div>
+                <div class="psychic-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span style="color: #888; margin-left: 5px;">(312 reviews)</span>
+                </div>
+                <button class="reading-btn" onclick="requestReading('Luna Starlight')">
+                    GET A READING
+                </button>
+            </div>
+            
+            <!-- Psychic 4 -->
+            <div class="psychic-card">
+                <div class="psychic-avatar">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h3 class="psychic-name">Raven Night</h3>
+                <div class="psychic-specialty">Dream Interpretation & Numerology</div>
+                <div class="psychic-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span style="color: #888; margin-left: 5px;">(156 reviews)</span>
+                </div>
+                <button class="reading-btn" onclick="requestReading('Raven Night')">
+                    GET A READING
+                </button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" style="color: #888; text-decoration: none; font-size: 14px;">
+                ← Back to Home
+            </a>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <a href="psychic-login.html" class="psychic-link">PSYCHIC LOGIN</a>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+    function requestReading(psychicName) {
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        
+        if (!currentUser) {
+            if (confirm('You need to sign in first. Would you like to sign in now?')) {
+                window.location.href = 'login.html';
+            }
+            return;
+        }
+        
+        // Create reading request
+        const requestId = 'req_' + Date.now();
+        const requestData = {
+            id: requestId,
+            psychic: psychicName,
+            user: currentUser.username,
+            timestamp: new Date().toISOString(),
+            status: 'pending',
+            expires: new Date(Date.now() + 10 * 60000).toISOString() // 10 minutes
+        };
+        
+        // Save request
+        let requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        requests.push(requestData);
+        localStorage.setItem('reading_requests', JSON.stringify(requests));
+        
+        // Send email notification
+        sendEmail(
+            'managementpsychicsays@gmail.com',
+            'New Reading Request',
+            `${currentUser.username} requested a reading with ${psychicName}`
+        );
+        
+        alert(`Reading request sent to ${psychicName}! They have 10 minutes to accept. Check your dashboard for updates.`);
+    }
+    </script>
+</body>
+</html>

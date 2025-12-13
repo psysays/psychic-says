@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychic Login - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .psychic-login {
+            max-width: 400px;
+            margin: 100px auto;
+        }
+        
+        .warning-box {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff4444;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #ff8888;
+            font-size: 14px;
+        }
+        
+        .credentials-box {
+            background: rgba(106, 17, 203, 0.1);
+            border: 1px solid #6a11cb;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #aaa;
+            font-size: 13px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <nav class="top-nav">
+        <div class="nav-center">
+            <a href="index.html">MENU</a>
+            <span>•</span>
+            <a href="connect.html">CONNECT</a>
+            <span>•</span>
+            <a href="#support" onclick="alert('Support coming soon')">SUPPORT</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="logo-section">
+            <h2 class="main-title" style="font-size: 2rem;">PSYCHIC PORTAL</h2>
+            <div class="star-icon">
+                <i class="fas fa-crystal-ball"></i>
+            </div>
+        </div>
+        
+        <div class="warning-box">
+            <i class="fas fa-exclamation-triangle"></i> RESTRICTED ACCESS - Psychic/Admin Only
+        </div>
+        
+        <div class="form-container">
+            <form id="psychicLoginForm" onsubmit="handlePsychicLogin(event)">
+                <div class="form-group">
+                    <label for="psychicUsername">Username</label>
+                    <input type="text" id="psychicUsername" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="psychicPassword">Password</label>
+                    <input type="password" id="psychicPassword" name="password" required>
+                </div>
+                
+                <div class="credentials-box">
+                    <strong>Hard-coded Credentials:</strong><br>
+                    Username: |lklldskfkmk<br>
+                    Password: 52874953*1
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    ACCESS DASHBOARD
+                </button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" style="color: #888; text-decoration: none; font-size: 14px;">
+                        ← Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <a href="index.html" class="psychic-link">RETURN TO MAIN SITE</a>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+    function handlePsychicLogin(e) {
+        e.preventDefault();
+        const username = document.getElementById('psychicUsername').value;
+        const password = document.getElementById('psychicPassword').value;
+        
+        if (psychicLogin(username, password)) {
+            localStorage.setItem('psychicLoggedIn', 'true');
+            alert('Access granted! Loading dashboard...');
+            window.location.href = 'psychic-dashboard.html';
+        } else {
+            alert('Invalid psychic credentials');
+        }
+    }
+    </script>
+</body>
+</html>

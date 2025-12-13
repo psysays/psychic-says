@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <nav class="top-nav">
+        <div class="nav-center">
+            <a href="index.html">MENU</a>
+            <span>•</span>
+            <a href="connect.html">CONNECT</a>
+            <span>•</span>
+            <a href="#support" onclick="alert('Support coming soon')">SUPPORT</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="logo-section">
+            <h2 class="main-title" style="font-size: 2rem;">USER SIGN IN</h2>
+            <div class="star-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pin">4-Digit PIN</label>
+                    <input type="password" id="pin" name="pin" maxlength="4" pattern="[0-9]{4}" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    SIGN IN
+                </button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" style="color: #888; text-decoration: none; font-size: 14px;">
+                        ← Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="info-text">
+            <p style="color: #888; font-size: 14px;">
+                Don't have an account? <a href="signup.html" style="color: #6a11cb;">Sign up here</a>
+            </p>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <a href="psychic-login.html" class="psychic-link">PSYCHIC LOGIN</a>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+    function handleLogin(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const pin = document.getElementById('pin').value;
+        
+        if (username && pin.length === 4) {
+            localStorage.setItem('currentUser', JSON.stringify({ username, pin }));
+            alert('Login successful! Redirecting to dashboard...');
+            window.location.href = 'user-dashboard.html';
+        } else {
+            alert('Please enter valid username and 4-digit PIN');
+        }
+    }
+    </script>
+</body>
+</html>

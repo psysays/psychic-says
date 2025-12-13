@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <nav class="top-nav">
+        <div class="nav-center">
+            <a href="index.html">MENU</a>
+            <span>•</span>
+            <a href="connect.html">CONNECT</a>
+            <span>•</span>
+            <a href="#support" onclick="alert('Support coming soon')">SUPPORT</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="logo-section">
+            <h2 class="main-title" style="font-size: 2rem;">CREATE ACCOUNT</h2>
+            <div class="star-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="newUsername">Choose Username</label>
+                    <input type="text" id="newUsername" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPin">Create 4-Digit PIN</label>
+                    <input type="password" id="newPin" name="pin" maxlength="4" pattern="[0-9]{4}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPin">Confirm PIN</label>
+                    <input type="password" id="confirmPin" name="confirmPin" maxlength="4" pattern="[0-9]{4}" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    CREATE ACCOUNT
+                </button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" style="color: #888; text-decoration: none; font-size: 14px;">
+                        ← Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="info-text">
+            <p style="color: #888; font-size: 14px;">
+                Already have an account? <a href="login.html" style="color: #6a11cb;">Sign in here</a>
+            </p>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <a href="psychic-login.html" class="psychic-link">PSYCHIC LOGIN</a>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+    function handleSignup(e) {
+        e.preventDefault();
+        const pin = document.getElementById('newPin').value;
+        const confirmPin = document.getElementById('confirmPin').value;
+        
+        if (pin !== confirmPin) {
+            alert('PINs do not match!');
+            return;
+        }
+        
+        if (pin.length !== 4) {
+            alert('PIN must be 4 digits');
+            return;
+        }
+        
+        const userData = {
+            name: document.getElementById('fullName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            username: document.getElementById('newUsername').value,
+            pin: pin,
+            joined: new Date().toISOString()
+        };
+        
+        // Save to localStorage (in production, save to Supabase)
+        let users = JSON.parse(localStorage.getItem('psychic_users') || '[]');
+        users.push(userData);
+        localStorage.setItem('psychic_users', JSON.stringify(users));
+        localStorage.setItem('currentUser', JSON.stringify({ 
+            username: userData.username, 
+            pin: userData.pin 
+        }));
+        
+        alert('Account created successfully! Sending request to psychic...');
+        
+        // Simulate sending email to psychic
+        sendEmail(
+            'managementpsychicsays@gmail.com',
+            'New User Registration',
+            `New user registered: ${userData.name} (${userData.email})`
+        );
+        
+        window.location.href = 'connect.html';
+    }
+    </script>
+</body>
+</html>

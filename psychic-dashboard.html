@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychic Dashboard - PSYCHIC SAYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .dashboard-title {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            background: rgba(30, 30, 40, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(106, 17, 203, 0.3);
+            color: #fff;
+        }
+        
+        .main-content {
+            background: rgba(30, 30, 40, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            color: #6a11cb;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background: rgba(106, 17, 203, 0.3);
+            padding: 12px;
+            text-align: left;
+            color: #fff;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            color: #ddd;
+        }
+        
+        .btn-small {
+            padding: 5px 15px;
+            font-size: 12px;
+            margin-right: 5px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-accept {
+            background: #00c853;
+            color: white;
+        }
+        
+        .btn-decline {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .pending {
+            color: #ff9800;
+        }
+        
+        .accepted {
+            color: #4caf50;
+        }
+        
+        .declined {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Check if psychic is logged in -->
+    <div id="authCheck"></div>
+    
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1 class="dashboard-title">PSYCHIC DASHBOARD</h1>
+                <p style="color: #888; font-size: 14px;">Full Control Panel</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> LOGOUT
+            </button>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-home"></i> Overview</a></li>
+                    <li><a href="#" onclick="showSection('users')"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="#" onclick="showSection('requests')"><i class="fas fa-clock"></i> Reading Requests</a></li>
+                    <li><a href="#" onclick="showSection('sessions')"><i class="fas fa-comments"></i> Active Sessions</a></li>
+                    <li><a href="#" onclick="showSection('history')"><i class="fas fa-history"></i> Session History</a></li>
+                    <li><a href="#" onclick="showSection('customize')"><i class="fas fa-palette"></i> Customize Chat</a></li>
+                    <li><a href="#" onclick="showSection('support')"><i class="fas fa-headset"></i> Support Requests</a></li>
+                    <li><a href="#" onclick="showSection('export')"><i class="fas fa-download"></i> Export Data</a></li>
+                </ul>
+                
+                <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px;">
+                    <p style="color: #888; font-size: 12px; margin-bottom: 10px;">Quick Actions:</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="createUser()">
+                        <i class="fas fa-user-plus"></i> New User
+                    </button>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="createSession()">
+                        <i class="fas fa-plus-circle"></i> New Session
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Overview Section -->
+                <div id="overview" class="dashboard-section">
+                    <h2><i class="fas fa-home"></i> Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Active Users</div>
+                            <div class="stat-number" id="activeUsers">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pending Requests</div>
+                            <div class="stat-number" id="pendingRequests">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Active Sessions</div>
+                            <div class="stat-number" id="activeSessions">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Support Tickets</div>
+                            <div class="stat-number" id="supportTickets">0</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Recent Reading Requests</h3>
+                    <div class="table-container">
+                        <table id="recentRequests">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Psychic</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Users Section -->
+                <div id="users" class="dashboard-section" style="display: none;">
+                    <h2><i class="fas fa-users"></i> Manage Users</h2>
+                    <button class="btn btn-primary" onclick="createUser()" style="margin-bottom: 20px;">
+                        <i class="fas fa-plus"></i> Add New User
+                    </button>
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Sessions</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Requests Section -->
+                <div id="requests" class="dashboard-section" style="display: none;">
+                    <h2><i class="fas fa-clock"></i> Reading Requests</h2>
+                    <div class="table-container">
+                        <table id="requestsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>User</th>
+                                    <th>Psychic</th>
+                                    <th>Requested</th>
+                                    <th>Expires</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Add more sections here -->
+                
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+    // Check authentication
+    window.onload = function() {
+        const isLoggedIn = localStorage.getItem('psychicLoggedIn') === 'true';
+        if (!isLoggedIn) {
+            alert('Access denied. Please log in as psychic.');
+            window.location.href = 'psychic-login.html';
+            return;
+        }
+        
+        loadDashboardData();
+        showSection('overview');
+    };
+    
+    function logout() {
+        localStorage.removeItem('psychicLoggedIn');
+        window.location.href = 'psychic-login.html';
+    }
+    
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.dashboard-section').forEach(section => {
+            section.style.display = 'none';
+        });
+        
+        // Show selected section
+        document.getElementById(sectionId).style.display = 'block';
+        
+        // Update active menu item
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Load section data
+        if (sectionId === 'users') loadUsers();
+        if (sectionId === 'requests') loadRequests();
+    }
+    
+    function loadDashboardData() {
+        // Load users
+        const users = JSON.parse(localStorage.getItem('psychic_users') || '[]');
+        document.getElementById('activeUsers').textContent = users.length;
+        
+        // Load requests
+        const requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        const pendingRequests = requests.filter(r => r.status === 'pending');
+        document.getElementById('pendingRequests').textContent = pendingRequests.length;
+        
+        // Populate recent requests table
+        const tbody = document.querySelector('#recentRequests tbody');
+        tbody.innerHTML = '';
+        
+        pendingRequests.slice(0, 5).forEach(request => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${request.user}</td>
+                <td>${request.psychic}</td>
+                <td>${new Date(request.timestamp).toLocaleTimeString()}</td>
+                <td class="pending">${request.status}</td>
+                <td>
+                    <button class="btn-small btn-accept" onclick="acceptRequest('${request.id}')">Accept</button>
+                    <button class="btn-small btn-decline" onclick="declineRequest('${request.id}')">Decline</button>
+                </td>
+            `;
+        });
+    }
+    
+    function loadUsers() {
+        const users = JSON.parse(localStorage.getItem('psychic_users') || '[]');
+        const tbody = document.querySelector('#usersTable tbody');
+        tbody.innerHTML = '';
+        
+        users.forEach(user => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${user.username}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.phone || 'N/A'}</td>
+                <td>0</td>
+                <td>${new Date(user.joined).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn-small btn-view" onclick="viewUser('${user.username}')">View</button>
+                    <button class="btn-small" onclick="editUser('${user.username}')">Edit</button>
+                </td>
+            `;
+        });
+    }
+    
+    function loadRequests() {
+        const requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        const tbody = document.querySelector('#requestsTable tbody');
+        tbody.innerHTML = '';
+        
+        requests.forEach(request => {
+            const statusClass = request.status === 'pending' ? 'pending' : 
+                               request.status === 'accepted' ? 'accepted' : 'declined';
+            
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${request.id.substr(0, 8)}...</td>
+                <td>${request.user}</td>
+                <td>${request.psychic}</td>
+                <td>${new Date(request.timestamp).toLocaleString()}</td>
+                <td>${new Date(request.expires).toLocaleTimeString()}</td>
+                <td class="${statusClass}">${request.status}</td>
+                <td>
+                    ${request.status === 'pending' ? `
+                        <button class="btn-small btn-accept" onclick="acceptRequest('${request.id}')">Accept</button>
+                        <button class="btn-small btn-decline" onclick="declineRequest('${request.id}')">Decline</button>
+                    ` : `
+                        <button class="btn-small btn-view" onclick="viewRequest('${request.id}')">View</button>
+                    `}
+                </td>
+            `;
+        });
+    }
+    
+    function acceptRequest(requestId) {
+        const requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        const request = requests.find(r => r.id === requestId);
+        
+        if (request) {
+            request.status = 'accepted';
+            request.acceptedAt = new Date().toISOString();
+            
+            // Generate one-time link
+            const sessionId = 'session_' + Date.now();
+            const userLink = `chat.html?session=${sessionId}&user=${request.user}&token=${Math.random().toString(36).substr(2)}`;
+            const psychicLink = `chat.html?session=${sessionId}&psychic=true&token=${Math.random().toString(36).substr(2)}`;
+            
+            request.userLink = userLink;
+            request.psychicLink = psychicLink;
+            
+            localStorage.setItem('reading_requests', JSON.stringify(requests));
+            
+            // Send email notification
+            sendEmail(
+                'managementpsychicsays@gmail.com',
+                'Reading Request Accepted',
+                `Request from ${request.user} accepted. Links generated.`
+            );
+            
+            alert('Request accepted! Links generated.');
+            loadRequests();
+            loadDashboardData();
+        }
+    }
+    
+    function declineRequest(requestId) {
+        const requests = JSON.parse(localStorage.getItem('reading_requests') || '[]');
+        const request = requests.find(r => r.id === requestId);
+        
+        if (request) {
+            request.status = 'declined';
+            localStorage.setItem('reading_requests', JSON.stringify(requests));
+            
+            alert('Request declined.');
+            loadRequests();
+            loadDashboardData();
+        }
+    }
+    
+    function createUser() {
+        const name = prompt('Enter full name:');
+        if (!name) return;
+        
+        const email = prompt('Enter email:');
+        if (!email) return;
+        
+        const username = prompt('Enter username:');
+        if (!username) return;
+        
+        const pin = prompt('Enter 4-digit PIN:');
+        if (!pin || pin.length !== 4) {
+            alert('PIN must be 4 digits');
+            return;
+        }
+        
+        const newUser = {
+            name,
+            email,
+            username,
+            pin,
+            joined: new Date().toISOString()
+        };
+        
+        let users = JSON.parse(localStorage.getItem('psychic_users') || '[]');
+        users.push(newUser);
+        localStorage.setItem('psychic_users', JSON.stringify(users));
+        
+        alert('User created successfully!');
+        loadUsers();
+    }
+    
+    function createSession() {
+        const duration = prompt('Session duration in minutes:', '30');
+        if (!duration) return;
+        
+        const userId = prompt('Enter user username:');
+        if (!userId) return;
+        
+        const sessionId = 'session_' + Date.now();
+        const userLink = `chat.html?session=${sessionId}&user=${userId}&token=${Math.random().toString(36).substr(2)}`;
+        const psychicLink = `chat.html?session=${sessionId}&psychic=true&token=${Math.random().toString(36).substr(2)}`;
+        
+        // Save session
+        let sessions = JSON.parse(localStorage.getItem('sessions') || '[]');
+        sessions.push({
+            id: sessionId,
+            user: userId,
+            duration: parseInt(duration),
+            created: new Date().toISOString(),
+            userLink,
+            psychicLink,
+            status: 'created'
+        });
+        localStorage.setItem('sessions', JSON.stringify(sessions));
+        
+        alert(`Session created!\n\nUser Link: ${userLink}\nPsychic Link: ${psychicLink}`);
+    }
+    </script>
+</body>
+</html>
